@@ -35,8 +35,10 @@ def news_worker():
             recent=news_hub.search_news(limit=30)
             hits=[r for r in recent if float(r.get('importance',0))>=float(STATE['news']['min_alert_importance'])]
             for r in hits[:6]:
-                send_email(f"[AlphaForge] {r['stance'].upper()} {r['event_type']} :: {r['title']}",
-                           f"{r['source']} • {r.get('tickers','')}
+                send_email(
+    f"[AlphaForge] {r['stance'].upper()} {r['event_type']} :: {r['title']}",
+    f"{r['source']} • {r.get('tickers','')}\n{r.get('why','')}\n{r.get('url','')}"
+)
 {r.get('why','')}
 {r.get('url','')}")
         except Exception as e:
