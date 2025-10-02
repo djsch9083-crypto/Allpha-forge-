@@ -1,0 +1,26 @@
+
+services:
+  - type: web
+    name: alphaforge-news
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python alphaforge_ultra.py
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
+      # SMTP is optional. Set these in the Render UI for email alerts:
+      # - key: SMTP_HOST
+      #   value: smtp.example.com
+      # - key: SMTP_PORT
+      #   value: 587
+      # - key: SMTP_USER
+      #   sync: false
+      # - key: SMTP_PASS
+      #   sync: false
+      # - key: SMTP_TO
+      #   value: you@example.com
+      # - key: SMTP_TLS
+      #   value: true
